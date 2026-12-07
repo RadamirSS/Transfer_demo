@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   BusFront,
   Calculator,
   Clock3,
@@ -11,8 +10,6 @@ import {
   Send,
   User,
   ClipboardList,
-  RotateCcw,
-  Check,
 } from "lucide-react";
 import {
   brand,
@@ -34,82 +31,9 @@ import {
 import { isBookable, publicOrder } from "../lib/domain";
 import { errorText, t, type Key } from "../lib/i18n";
 import { api, useStore } from "../lib/store";
-import {
-  A,
-  demoCards,
-  Field,
-  Heading,
-  Loader,
-  TopBack,
-  type ViewProps,
-} from "./ui";
+import { A, Field, Heading, Loader, TopBack, type ViewProps } from "./ui";
 import { href } from "../lib/web";
 import { TripList } from "./public";
-
-export function DemoCenter({ lang }: ViewProps) {
-  const { reset } = useStore();
-  const [resetDone, setResetDone] = useState(false);
-  const scenarios = [
-    ["book", "/passenger", {}],
-    ["send", "/bot", { mode: "parcel" }],
-    ["estimate", "/calculator", {}],
-    ["accept", "/driver/requests", { status: "PENDING" }],
-    ["newTrip", "/driver/trips", { new: "1" }],
-    ["update", "/driver/parcels", {}],
-    ["advertisement", "/driver/trips", {}],
-  ] as const;
-  return (
-    <main className="shell section">
-      <Heading description={t(lang, "centerIntro")}>
-        {t(lang, "center")}
-      </Heading>
-      <div className="demo-grid">
-        {demoCards.map(([path, label, Icon]) => (
-          <A to={path} lang={lang} demo key={path} className="panel demo-card">
-            <span className="service-icon">
-              <Icon />
-            </span>
-            <strong>{t(lang, label)}</strong>
-            <ArrowUpRight size={20} />
-          </A>
-        ))}
-      </div>
-      <section className="panel scenarios">
-        <h2>{t(lang, "scenarios")}</h2>
-        {scenarios.map(([key, path, extra]) => (
-          <A
-            to={path}
-            lang={lang}
-            demo
-            extra={extra}
-            className="scenario"
-            key={key}
-          >
-            {t(lang, key)} <ArrowRight size={18} />
-          </A>
-        ))}
-      </section>
-      <button
-        className="btn quiet"
-        onClick={() => {
-          reset();
-          localStorage.removeItem("transfer-demo-inquiries");
-          sessionStorage.removeItem("transfer-bot-chat");
-          setResetDone(true);
-        }}
-      >
-        <RotateCcw size={17} />
-        {t(lang, "reset")}
-      </button>
-      {resetDone && (
-        <span className="pill good" role="status">
-          <Check size={15} />
-          {t(lang, "saved")}
-        </span>
-      )}
-    </main>
-  );
-}
 
 type TrackingData = ReturnType<typeof publicOrder>;
 export function Tracking({ lang, demo, params, path }: ViewProps) {

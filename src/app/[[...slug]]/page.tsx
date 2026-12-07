@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Application } from "../../components/application";
 import { brand } from "../../lib/config";
 import { t, type Key } from "../../lib/i18n";
+import { offerCopy } from "../../lib/offer";
 import { asLang, href } from "../../lib/web";
 
 type Props = {
@@ -48,10 +49,14 @@ export async function generateMetadata({
     process.env.ALLOW_INDEXING === "1" &&
     !query.demo &&
     !/^\/(driver|track|miniapp|demo|bot)/.test(path);
-  const title = `${t(lang, routes[path] ?? "trip")} · ${brand.name}`;
+  const offer = path === "/demo";
+  const title = offer
+    ? `${offerCopy[lang].title} · ONIX`
+    : `${t(lang, routes[path] ?? "trip")} · ${brand.name}`;
+  const description = offer ? offerCopy[lang].lead : t(lang, "intro");
   return {
     title,
-    description: t(lang, "intro"),
+    description,
     robots: { index, follow: index },
     alternates: {
       canonical: process.env.APP_URL
@@ -60,7 +65,7 @@ export async function generateMetadata({
     },
     openGraph: {
       title,
-      description: t(lang, "intro"),
+      description,
       images: process.env.APP_URL
         ? [new URL(brand.hero, process.env.APP_URL).href]
         : undefined,

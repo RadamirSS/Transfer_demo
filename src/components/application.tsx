@@ -7,19 +7,20 @@ import { OrderFlow } from "./order";
 import { Driver } from "./driver";
 import {
   BotPreview,
-  DemoCenter,
   MiniHome,
   MiniOrders,
   MiniProfile,
   MiniShell,
   Tracking,
 } from "./demo";
+import { OnixOffer } from "./onix-offer";
 
 export function Application(props: ViewProps) {
   const { path, demo, lang, params } = props;
   const mini = path.startsWith("/miniapp");
   const driver = path.startsWith("/driver");
   const base = mini ? path.slice(8) || "/" : path;
+  const offer = path === "/demo";
   let content;
   if (driver) {
     const slug = path.split("/")[2];
@@ -38,7 +39,7 @@ export function Application(props: ViewProps) {
         }
       />
     );
-  } else if (path === "/demo") content = <DemoCenter {...props} />;
+  } else if (offer) content = <OnixOffer {...props} />;
   else if (path === "/bot") content = <BotPreview {...props} />;
   else if (base === "/trips" || base.startsWith("/trip/"))
     content = (
@@ -100,7 +101,9 @@ export function Application(props: ViewProps) {
       lang={lang}
       source={params.source ?? params.utm_source}
     >
-      {mini ? (
+      {offer ? (
+        content
+      ) : mini ? (
         <MiniShell {...props}>{content}</MiniShell>
       ) : (
         <>

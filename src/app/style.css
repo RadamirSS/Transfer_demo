@@ -410,7 +410,6 @@ svg {
 }
 .trips-grid,
 .service-grid,
-.demo-grid,
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -831,39 +830,6 @@ input[type="checkbox"] {
   height: 1px;
   opacity: 0;
   pointer-events: none;
-}
-.demo-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.demo-card {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  position: relative;
-  min-height: 147px;
-}
-.demo-card > svg {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  color: var(--blue);
-}
-.demo-card:hover {
-  border-color: var(--sky);
-}
-.scenarios {
-  margin: 22px 0;
-}
-.scenario {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 12px 0;
-  font-weight: 670;
-}
-.scenario:hover {
-  color: var(--blue);
 }
 .timeline {
   list-style: none;
@@ -1323,16 +1289,6 @@ input[type="checkbox"] {
   }
   .tabs button {
     padding-inline: 9px;
-  }
-  .demo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .demo-card > svg {
-    right: 12px;
-    top: 12px;
-  }
-  .demo-card {
-    min-height: 117px;
   }
   .driver .stats {
     gap: 7px;
