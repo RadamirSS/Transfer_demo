@@ -26,9 +26,15 @@ test("the ONIX offer presents four demos and a public contact in all languages",
     .first()
     .click();
   await expect(page).toHaveURL(/#contact$/);
-  await expect(
-    page.getByRole("link", { name: "Написать в Telegram" }),
-  ).toHaveAttribute("href", "https://t.me/onixaiit");
+  for (const [label, href] of [
+    ["WhatsApp +39 389 3131066", "https://wa.me/393893131066"],
+    ["Telegram @Polina_Linaaa", "https://t.me/Polina_Linaaa"],
+    ["Viber +39 389 3131066", "viber://chat?number=%2B393893131066"],
+  ]) {
+    const link = page.getByRole("link", { name: label, exact: true });
+    await expect(link.first()).toHaveAttribute("href", href);
+    await expect(link.last()).toHaveAttribute("href", href);
+  }
   await expect(
     page.getByRole("link", { name: "Форма связи ONIX" }),
   ).toHaveAttribute("href", "https://onix-ai.it/contact");
@@ -51,6 +57,11 @@ test("the first screen launches every demo and offers a one-tap return", async (
   page,
 }) => {
   await page.goto("/demo?lang=ru");
+  for (const name of ["WhatsApp", "Telegram @Polina_Linaaa", "Viber"]) {
+    await expect(
+      page.getByRole("banner").getByRole("link", { name }),
+    ).toBeInViewport();
+  }
   const demos = page.getByRole("region", { name: "Попробовать демо" });
   const targets = [
     ["Демо сайта", "/"],

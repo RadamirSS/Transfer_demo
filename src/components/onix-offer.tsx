@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { brand } from "../lib/config";
 import { t } from "../lib/i18n";
-import { offerCopy, onixContact } from "../lib/offer";
+import { offerCopy, onixContact, onixMessengers } from "../lib/offer";
 import { useStore } from "../lib/store";
 import { A, Language, type ViewProps } from "./ui";
 import styles from "./onix-offer.module.css";
@@ -44,6 +44,19 @@ const scenarios = [
   },
 ] as const;
 
+function MessengerLinks() {
+  return (
+    <div className={styles.messengers}>
+      {onixMessengers.map(({ name, label, href }) => (
+        <a className={styles.messenger} href={href} key={name}>
+          <strong>{name}</strong>
+          <span>{label}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function OnixOffer(props: ViewProps) {
   const { lang } = props;
   const text = offerCopy[lang];
@@ -65,6 +78,9 @@ export function OnixOffer(props: ViewProps) {
           <a className={styles.headerCta} href="#contact">
             {text.discuss} <ArrowUpRight size={17} />
           </a>
+        </div>
+        <div className={styles.wrap + " " + styles.contactBar}>
+          <MessengerLinks />
         </div>
       </header>
 
@@ -258,9 +274,7 @@ export function OnixOffer(props: ViewProps) {
               <p>{text.contactBody}</p>
             </div>
             <div className={styles.actions}>
-              <a className={styles.darkButton} href={onixContact.telegram}>
-                {text.telegram} <Send size={18} />
-              </a>
+              <MessengerLinks />
               <a className={styles.contactLink} href={onixContact.form}>
                 {text.form} <ArrowUpRight size={18} />
               </a>
