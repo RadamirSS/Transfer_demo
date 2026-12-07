@@ -22,10 +22,6 @@ test("the ONIX offer presents four demos and a public contact in all languages",
     expect(target.searchParams.get("demo")).toBe("1");
   }
   await page
-    .getByRole("link", { name: "Попробовать демо", exact: true })
-    .click();
-  await expect(page).toHaveURL(/#demos$/);
-  await page
     .getByRole("link", { name: "Обсудить проект", exact: true })
     .first()
     .click();
@@ -49,4 +45,69 @@ test("the ONIX offer presents four demos and a public contact in all languages",
   await expect(
     page.getByRole("button", { name: "Скинути демо" }),
   ).toBeVisible();
+});
+
+test("the first screen launches every demo and offers a one-tap return", async ({
+  page,
+}) => {
+  await page.goto("/demo?lang=ru");
+  const demos = page.getByRole("region", { name: "Попробовать демо" });
+  const targets = [
+    ["Демо сайта", "/"],
+    ["Демо Telegram-бота", "/bot"],
+    ["Демо Mini App", "/miniapp"],
+    ["Демо кабинета", "/driver"],
+  ];
+
+  for (const [label, pathname] of targets) {
+    await expect(
+      demos.getByRole("link", { name: label, exact: true }),
+    ).toBeInViewport();
+    await demos.getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(
+      (url) =>
+        url.pathname === pathname &&
+        url.searchParams.get("lang") === "ru" &&
+        url.searchParams.get("demo") === "1",
+    );
+    const back = page.getByRole("link", {
+      name: "К предложению ONIX",
+      exact: true,
+    });
+    if (pathname === "/") {
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await expect(back).toBeInViewport();
+    }
+    await back.click();
+    await expect(page).toHaveURL(
+      (url) =>
+        url.pathname === "/demo" && url.search === "?lang=ru" && !url.hash,
+    );
+  }
+
+  for (const pathname of [
+    "/calculator",
+    "/passenger",
+    "/parcel",
+    "/track",
+    "/driver/requests",
+    "/miniapp/orders",
+  ]) {
+    await page.goto(pathname + "?lang=it");
+    const back = page.getByRole("link", { name: "Torna all’offerta ONIX" });
+    await expect(back).toBeInViewport();
+    await back.click();
+    await expect(page).toHaveURL(/\/demo\?lang=it$/);
+  }
+
+  await page.goto("/driver/trips?lang=ru");
+  await page
+    .getByRole("button", { name: "Объявление о рейсе", exact: true })
+    .first()
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "К предложению ONIX" })
+    .click();
+  await expect(page).toHaveURL(/\/demo\?lang=ru$/);
 });

@@ -194,6 +194,28 @@ svg {
   background: #fff;
   border-bottom: 1px solid #e6edf1;
 }
+.offer-return-bar {
+  padding-top: 5px;
+}
+.offer-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+.offer-return svg {
+  color: var(--yellow);
+}
+.offer-return:hover {
+  background: #254759;
+}
 .nav-inner {
   display: flex;
   align-items: center;
@@ -1066,6 +1088,16 @@ input[type="checkbox"] {
   border-bottom: 1px solid var(--line);
   background: var(--tg-secondary-bg-color, white);
 }
+.mini-head-demo {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex-wrap: wrap;
+  background: #fff;
+}
+.mini-offer-return {
+  flex: 0 0 100%;
+}
 .mini .trips-grid,
 .mini .form-layout {
   grid-template-columns: 1fr;
@@ -1114,9 +1146,6 @@ input[type="checkbox"] {
   .nav-links {
     gap: 13px;
   }
-  .desktop-demo {
-    display: none;
-  }
   .trips-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1157,7 +1186,7 @@ input[type="checkbox"] {
   .nav-links.expanded {
     display: grid;
     position: absolute;
-    top: 60px;
+    top: 100%;
     left: 0;
     right: 0;
     background: white;

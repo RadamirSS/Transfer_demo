@@ -31,7 +31,7 @@ import {
 import { t, errorText, type Key } from "../lib/i18n";
 import { api, useStore } from "../lib/store";
 import { dateInput, href, utcDate } from "../lib/web";
-import { A, Field, Heading, Loader, type ViewProps } from "./ui";
+import { A, Field, Heading, Loader, OfferReturn, type ViewProps } from "./ui";
 
 type Page =
   "dashboard" | "requests" | "parcels" | "trips" | "prices" | "settings";
@@ -438,6 +438,7 @@ export function Driver(props: ViewProps & { page: Page }) {
                     ))}
                 </ul>
                 <div className="row">
+                  {demo && <OfferReturn lang={lang} />}
                   {!demo && (
                     <button className="btn dark" onClick={() => window.print()}>
                       {t(lang, "print")}
@@ -1126,6 +1127,7 @@ function ShareModal({
           <button className="btn quiet" onClick={close}>
             {t(lang, "back")}
           </button>
+          {demo && <OfferReturn lang={lang} />}
         </div>
         {message && <p role="status">{message}</p>}
       </article>
