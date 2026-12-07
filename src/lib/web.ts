@@ -7,12 +7,38 @@ export function href(
   extra?: Record<string, string>,
 ) {
   const params = new URLSearchParams(extra);
-  if (lang !== "uk") params.set("lang", lang);
+  params.set("lang", lang);
   if (demo) params.set("demo", "1");
-  return path + (params.size ? `?${params}` : "");
+  return `${path}?${params}`;
 }
 export const asLang = (value: unknown): Lang =>
   languages.includes(value as Lang) ? (value as Lang) : "uk";
+
+export function requestLanguage(
+  explicit: unknown,
+  acceptLanguage: string | null,
+): Lang {
+  const selected = languages.find((lang) => lang === explicit);
+  if (selected) return selected;
+
+  let preferred: Lang = "uk";
+  let bestQuality = 0;
+  for (const entry of (acceptLanguage ?? "").split(",")) {
+    const [range, ...parameters] = entry.trim().toLowerCase().split(";");
+    const code = range.split("-")[0];
+    if (!code) continue;
+
+    const weight = parameters
+      .map((parameter) => parameter.trim())
+      .find((parameter) => parameter.startsWith("q="));
+    const quality = weight === undefined ? 1 : Number(weight.slice(2));
+    if (quality > bestQuality && quality <= 1) {
+      preferred = asLang(code);
+      bestQuality = quality;
+    }
+  }
+  return preferred;
+}
 
 export function dateInput(value: string, zone: string) {
   const parts = new Intl.DateTimeFormat("sv-SE", {

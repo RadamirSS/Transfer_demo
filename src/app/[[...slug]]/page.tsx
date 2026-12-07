@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Application } from "../../components/application";
 import { brand } from "../../lib/config";
 import { t, type Key } from "../../lib/i18n";
 import { offerCopy } from "../../lib/offer";
-import { asLang, href } from "../../lib/web";
+import { requestLanguage, href } from "../../lib/web";
 
 type Props = {
   params: Promise<{ slug?: string[] }>;
@@ -43,7 +44,10 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const path = "/" + ((await params).slug ?? []).join("/");
   const query = await searchParams;
-  const lang = asLang(query.lang);
+  const lang = requestLanguage(
+    query.lang,
+    (await headers()).get("accept-language"),
+  );
   const index =
     process.env.APP_MODE === "live" &&
     process.env.ALLOW_INDEXING === "1" &&
@@ -86,7 +90,10 @@ export default async function Page({ params, searchParams }: Props) {
     query.demo === "1" ||
     path === "/demo" ||
     path === "/bot";
-  const lang = asLang(query.lang);
+  const lang = requestLanguage(
+    query.lang,
+    (await headers()).get("accept-language"),
+  );
   return (
     <div lang={lang}>
       <Application path={path} params={query} demo={demo} lang={lang} />
