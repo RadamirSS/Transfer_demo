@@ -3,8 +3,29 @@ import type { Lang } from "./config";
 export const onixContact = {
   site: "https://onix-ai.it",
   form: "https://onix-ai.it/contact",
-  telegram: "https://t.me/onixaiit",
 };
+
+const contactPhone = "+393893131066";
+const contactPhoneLabel = "+39 389 3131066";
+const telegramUsername = "Polina_Linaaa";
+
+export const onixMessengers = [
+  {
+    name: "WhatsApp",
+    label: contactPhoneLabel,
+    href: `https://wa.me/${contactPhone.slice(1)}`,
+  },
+  {
+    name: "Telegram",
+    label: `@${telegramUsername}`,
+    href: `https://t.me/${telegramUsername}`,
+  },
+  {
+    name: "Viber",
+    label: contactPhoneLabel,
+    href: `viber://chat?number=${encodeURIComponent(contactPhone)}`,
+  },
+] as const;
 
 export const offerCopy = {
   uk: {
@@ -89,7 +110,6 @@ export const offerCopy = {
     contactTitle: "Розкажіть про свої перевезення",
     contactBody:
       "Напишіть, якими маршрутами ви їздите та що хочете автоматизувати. Обговоримо, з чого краще почати.",
-    telegram: "Написати в Telegram",
     form: "Форма зв’язку ONIX",
   },
   ru: {
@@ -175,7 +195,6 @@ export const offerCopy = {
     contactTitle: "Расскажите о своих перевозках",
     contactBody:
       "Напишите, по каким маршрутам вы ездите и что хотите автоматизировать. Обсудим, с чего лучше начать.",
-    telegram: "Написать в Telegram",
     form: "Форма связи ONIX",
   },
   it: {
@@ -259,7 +278,6 @@ export const offerCopy = {
     contactTitle: "Raccontaci come lavori",
     contactBody:
       "Scrivici quali tratte copri e cosa vuoi automatizzare. Valutiamo da dove partire.",
-    telegram: "Scrivici su Telegram",
     form: "Modulo di contatto ONIX",
   },
 } satisfies Record<Lang, unknown>;

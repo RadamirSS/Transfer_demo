@@ -61,8 +61,7 @@
 }
 
 .headerCta,
-.lightButton,
-.darkButton {
+.lightButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -86,6 +85,42 @@
 
 .headerCta:hover {
   background: #ffcd5218;
+}
+
+.contactBar {
+  padding-bottom: 12px;
+}
+
+.messengers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 530px);
+}
+
+.messenger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 46px;
+  padding: 4px 3px;
+  border: 1px solid #ffffff47;
+  border-radius: 8px;
+  background: var(--night-lighter);
+  color: #fff;
+  text-align: center;
+  line-height: 1.24;
+  font-size: clamp(0.625rem, 2.8vw, 0.88rem);
+}
+
+.messenger strong {
+  color: var(--accent);
+}
+
+.messenger:hover,
+.messenger:focus-visible {
+  border-color: var(--accent);
+  background: #2a4357;
 }
 
 .hero {
@@ -463,13 +498,8 @@
   transform: rotate(12deg);
 }
 
-.darkButton {
-  color: #fff;
-  background: var(--night);
-}
-
-.darkButton:hover {
-  background: #2a4357;
+.contact .actions {
+  width: min(100%, 530px);
 }
 
 .contactLink {
