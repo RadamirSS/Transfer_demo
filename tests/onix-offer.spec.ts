@@ -4,11 +4,9 @@ test("the ONIX offer presents four demos and a public contact in all languages",
   page,
 }) => {
   await page.goto("/demo?lang=ru");
-  await expect(page).toHaveTitle(
-    "Сайты и Telegram-боты для перевозчиков · ONIX",
-  );
+  await expect(page).toHaveTitle("Сайты и боты для перевозчиков · ONIX");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Сайты и Telegram-боты для перевозчиков",
+    "Сайты и боты для перевозчиков",
   );
   for (const [label, path] of [
     ["Посмотреть сайт", "/?lang=ru&demo=1"],
@@ -46,7 +44,7 @@ test("the ONIX offer presents four demos and a public contact in all languages",
   );
   await page.getByRole("combobox", { name: "Lingua" }).selectOption("uk");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Сайти й Telegram-боти для перевізників",
+    "Сайти й боти для перевізників",
   );
   await expect(
     page.getByRole("button", { name: "Скинути демо" }),
