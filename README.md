@@ -14,6 +14,8 @@ A single-driver transportation website, Telegram bot, and Mini App for passenger
 | `/driver` | Driver dashboard, requests, trips, tariffs, and sharing |
 | `/api/health` | Deployment and database check |
 
+[Public demo center](https://transfer-demo-one.vercel.app/demo)
+
 ## Local demo
 
 Use Node.js 24 and pnpm 11.25.0.

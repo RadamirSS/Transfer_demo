@@ -11,3 +11,5 @@
 ## Local verification
 
 Production build, frozen dependency installation, ESLint, and strict TypeScript passed. Seven domain and conversation tests, three HTTP/PostgreSQL integration tests, and six Playwright cases across desktop (1440px) and mobile (390px) passed. The PostgreSQL suite exercised concurrent acceptance, private order data, administrator and webhook authentication, Telegram signature validation, and deduplication.
+
+The verified public demo is served from [transfer-demo-one.vercel.app](https://transfer-demo-one.vercel.app). The public robots file disallows crawling in demo mode.

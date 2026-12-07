@@ -152,4 +152,21 @@ test("create and advertise a trip, change locale, and verify mobile navigation",
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  if (info.project.name === "mobile") {
+    await page.setViewportSize({ width: 375, height: 815 });
+    for (const path of [
+      "/",
+      "/demo",
+      "/driver",
+      "/miniapp",
+      "/passenger",
+      "/parcel",
+    ]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        path,
+      ).toBeLessThanOrEqual(375);
+    }
+  }
 });

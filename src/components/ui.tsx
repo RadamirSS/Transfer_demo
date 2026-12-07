@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import {
@@ -52,7 +53,7 @@ export function Brand({ lang, demo }: { lang: Lang; demo: boolean }) {
   return (
     <A to="/" lang={lang} demo={demo} className="brand">
       <span className="logo" aria-hidden="true">
-        <BusFront size={22} />
+        <Image src={brand.logo} width={32} height={32} alt="" />
       </span>
       <span>{state.settings.brand || brand.name}</span>
     </A>
@@ -67,7 +68,10 @@ export const navItems = [
 export function Language({ lang, demo, path, params }: ViewProps) {
   return (
     <label className="language">
-      <Globe2 size={17} />
+      <Globe2 size={17} aria-hidden="true" />
+      <span className="language-current" aria-hidden="true">
+        {lang.toUpperCase()}
+      </span>
       <select
         aria-label={t(lang, "language")}
         value={lang}
