@@ -13,7 +13,6 @@ import {
   Package,
   PanelTop,
   Send,
-  Smartphone,
   X,
 } from "lucide-react";
 import { brand, type Lang, languages, languageNames } from "../lib/config";
@@ -234,12 +233,6 @@ export function Field({
     </label>
   );
 }
-export const demoCards = [
-  ["/", "website", PanelTop],
-  ["/bot", "bot", Send],
-  ["/miniapp", "mini", Smartphone],
-  ["/driver", "driver", BusFront],
-] as const;
 export function TopBack({ path }: { path: string }) {
   const router = useRouter();
   useEffect(() => {
