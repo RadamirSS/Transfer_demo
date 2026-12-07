@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import {
-  ArrowUpRight,
+  ArrowLeft,
   BusFront,
   CalendarDays,
   ChevronDown,
@@ -92,12 +92,26 @@ export function Language({ lang, demo, path, params }: ViewProps) {
     </label>
   );
 }
+export function OfferReturn({ lang }: { lang: Lang }) {
+  return (
+    <A to="/demo" lang={lang} className="offer-return">
+      <ArrowLeft size={17} aria-hidden="true" />
+      {t(lang, "backToOffer")}
+    </A>
+  );
+}
+
 export function Header(props: ViewProps) {
   const { lang, demo, path } = props;
   const [menu, setMenu] = useState(false);
   return (
     <>
       <header className="nav">
+        {demo && (
+          <div className="shell offer-return-bar">
+            <OfferReturn lang={lang} />
+          </div>
+        )}
         <div className="shell nav-inner">
           <Brand lang={lang} demo={demo} />
           <nav className={menu ? "nav-links expanded" : "nav-links"}>
@@ -115,11 +129,6 @@ export function Header(props: ViewProps) {
           </nav>
           <div className="nav-actions">
             <Language {...props} />
-            {demo && (
-              <A to="/demo" lang={lang} className="btn quiet desktop-demo">
-                {t(lang, "demo")} <ArrowUpRight size={15} />
-              </A>
-            )}
             <button
               type="button"
               className="iconbtn mobile-menu"
@@ -181,7 +190,7 @@ export function BottomNav({ lang, demo }: Pick<ViewProps, "lang" | "demo">) {
       </A>
       <A to={demo ? "/demo" : "/contacts"} lang={lang} demo={demo}>
         {demo ? <PanelTop size={18} /> : <Send size={18} />}{" "}
-        {t(lang, demo ? "demo" : "contacts")}
+        {demo ? "ONIX" : t(lang, "contacts")}
       </A>
     </nav>
   );

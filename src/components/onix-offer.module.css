@@ -61,8 +61,6 @@
 }
 
 .headerCta,
-.accentButton,
-.outlineButton,
 .lightButton,
 .darkButton {
   display: inline-flex;
@@ -125,22 +123,48 @@
   gap: 10px 16px;
 }
 
-.accentButton {
+.demoLaunch {
+  scroll-margin-top: 16px;
+  border: 1px solid #ffffff36;
+  border-radius: 13px;
+  background: #1b2c3b;
+  padding: 16px;
+}
+
+.demoLaunch h2 {
+  font-size: 1.24rem;
+  letter-spacing: -0.02em;
+}
+
+.demoLaunch p {
+  margin-block: 4px 12px;
+  color: #d3dde6;
+  font-size: 0.88rem;
+}
+
+.demoLaunchGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.demoLaunchLink {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 54px;
+  padding: 8px 10px;
+  border-radius: 8px;
   background: var(--accent);
   color: var(--night);
+  font-size: 0.9rem;
+  line-height: 1.18;
+  font-weight: 750;
 }
 
-.accentButton:hover {
-  background: #ffdf85;
-}
-
-.outlineButton {
-  border-color: #ffffff66;
-  color: #fff;
-}
-
-.outlineButton:hover {
-  background: #ffffff14;
+.demoLaunchLink:hover {
+  background: #ffe294;
 }
 
 .heroVisual {
@@ -577,5 +601,18 @@
 
   .footerRow .wordmark {
     width: 100%;
+  }
+}
+
+@media (max-width: 440px) {
+  .demoLaunch {
+    padding: 11px;
+  }
+  .demoLaunchLink {
+    padding-inline: 8px;
+    font-size: 0.82rem;
+  }
+  .demoLaunchLink svg {
+    width: 15px;
   }
 }

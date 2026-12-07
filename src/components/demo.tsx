@@ -31,7 +31,15 @@ import {
 import { isBookable, publicOrder } from "../lib/domain";
 import { errorText, t, type Key } from "../lib/i18n";
 import { api, useStore } from "../lib/store";
-import { A, Field, Heading, Loader, TopBack, type ViewProps } from "./ui";
+import {
+  A,
+  Field,
+  Heading,
+  Loader,
+  OfferReturn,
+  TopBack,
+  type ViewProps,
+} from "./ui";
 import { href } from "../lib/web";
 import { TripList } from "./public";
 
@@ -440,7 +448,12 @@ export function MiniShell({
   return (
     <div className="mini">
       <TopBack path={path} />
-      <header className="mini-head">
+      <header className={demo ? "mini-head mini-head-demo" : "mini-head"}>
+        {demo && (
+          <div className="mini-offer-return">
+            <OfferReturn lang={lang} />
+          </div>
+        )}
         <span className="logo">
           <BusFront size={21} />
         </span>

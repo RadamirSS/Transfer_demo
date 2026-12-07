@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BusFront,
@@ -75,14 +74,29 @@ export function OnixOffer(props: ViewProps) {
             <div className={styles.heroText}>
               <h1 id="offer-title">{text.title}</h1>
               <p>{text.lead}</p>
-              <div className={styles.actions}>
-                <a className={styles.accentButton} href="#demos">
-                  {text.tryDemo} <ArrowDown size={19} />
-                </a>
-                <a className={styles.outlineButton} href="#contact">
-                  {text.discuss} <ArrowUpRight size={18} />
-                </a>
-              </div>
+              <section
+                id="demos"
+                className={styles.demoLaunch}
+                aria-labelledby="demo-launch-title"
+              >
+                <h2 id="demo-launch-title">{text.tryDemo}</h2>
+                <p>{text.demoLaunchHint}</p>
+                <div className={styles.demoLaunchGrid}>
+                  {demos.map(({ path, icon: Icon }, index) => (
+                    <A
+                      to={path}
+                      lang={lang}
+                      demo
+                      key={path}
+                      className={styles.demoLaunchLink}
+                    >
+                      <Icon size={20} aria-hidden="true" />
+                      <span>{text.demoLaunchLabels[index]}</span>
+                      <ArrowRight size={17} aria-hidden="true" />
+                    </A>
+                  ))}
+                </div>
+              </section>
             </div>
             <div className={styles.heroVisual}>
               <Image
@@ -134,11 +148,7 @@ export function OnixOffer(props: ViewProps) {
           </div>
         </section>
 
-        <section
-          id="demos"
-          className={styles.demoSection}
-          aria-labelledby="demos-title"
-        >
+        <section className={styles.demoSection} aria-labelledby="demos-title">
           <div className={styles.wrap + " " + styles.section}>
             <div className={styles.sectionIntro}>
               <h2 id="demos-title">{text.demoTitle}</h2>
