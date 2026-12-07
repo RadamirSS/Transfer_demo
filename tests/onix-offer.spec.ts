@@ -111,3 +111,35 @@ test("the first screen launches every demo and offers a one-tap return", async (
     .click();
   await expect(page).toHaveURL(/\/demo\?lang=ru$/);
 });
+
+test("the browser language sets the first view and explicit selections keep their language", async ({
+  page,
+}) => {
+  for (const [preferences, title] of [
+    ["ru-RU,ru;q=0.9,uk;q=0.8", "Сайты и боты для перевозчиков"],
+    ["it-IT,it;q=0.9,ru;q=0.7", "Siti web e bot Telegram per trasportatori"],
+    ["en-US,en;q=0.9,ru;q=0.7", "Сайти й боти для перевізників"],
+    ["en-GB,it;q=0,ru;q=0.1,uk-UA;q=0.9", "Сайти й боти для перевізників"],
+  ]) {
+    await page.setExtraHTTPHeaders({ "Accept-Language": preferences });
+    await page.goto("/demo");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page).toHaveTitle(title + " · ONIX");
+  }
+
+  await page.setExtraHTTPHeaders({ "Accept-Language": "ru-RU,ru;q=0.9" });
+  await page.goto("/demo?lang=it");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Siti web e bot Telegram per trasportatori",
+  );
+  await page.getByRole("combobox", { name: "Lingua" }).selectOption("uk");
+  await expect(page).toHaveURL(/\/demo\?lang=uk$/);
+  await page.getByRole("link", { name: "Демо сайту", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "До пропозиції ONIX" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "До пропозиції ONIX" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Сайти й боти для перевізників",
+  );
+});
